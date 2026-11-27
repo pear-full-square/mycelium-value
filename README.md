@@ -6,7 +6,7 @@ A handler is what a storage container is given
 (`mycelium-container-document`): an extension, an encode, a decode. The
 simple ones are here; a transformation that brings its own machinery (a
 Parquet file, an AVRO container file) has a module of its own (the
-human, 2026-11-28: "why not mycelium-value for the simple value
+human, 2026-11-27: "why not mycelium-value for the simple value
 transformation, and the more complex ones can have their own module?").
 
 ## Links
