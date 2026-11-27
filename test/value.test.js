@@ -25,3 +25,14 @@ test('avro: a value\'s binary by the type given, and back; one that does not fit
   t.exception(() => text.decode(Buffer.from([200])), /not the bytes of a value of its type/, 'bytes that are no value of it: said')
   t.exception(() => text.decode(Buffer.concat([text.encode('abc'), Buffer.from([1])])), /not the bytes of a value of its type/, 'bytes left over: said')
 })
+
+test('avro: a long text, longer than the encoder\'s buffer, whole both ways', (t) => {
+  const text = avro(primitiveOf('avro/string'))
+  for (const n of [4095, 4096, 4097, 20000]) {
+    const s = 'x'.repeat(n)
+    const b = text.encode(s)
+    t.alike([b.length > n, text.decode(b) === s], [true, true], `${n} characters: every one written, read back the same`)
+  }
+  const mixed = `${'é'.repeat(3000)}${'€'.repeat(2000)}😀`
+  t.is(text.decode(text.encode(mixed)), mixed, 'characters of two, three and four bytes, past the buffer: the same')
+})
